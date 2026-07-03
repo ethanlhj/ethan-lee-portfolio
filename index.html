@@ -1,0 +1,872 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ethan Lee</title>
+  <style>
+    :root {
+      --green: #00c896;
+      --green-dark: #00a87e;
+      --dark: #0d1117;
+      --dark2: #161b22;
+      --dark3: #21262d;
+      --muted: #8b949e;
+      --text: #e6edf3;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      background: var(--dark);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    /* NAV */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 5%;
+      height: 64px;
+      background: rgba(13,17,23,0.88);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid rgba(255,255,255,0.05);
+    }
+
+    .nav-logo {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--green);
+      letter-spacing: 0.01em;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.88rem;
+      font-weight: 500;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover { color: var(--text); }
+
+    .nav-cta {
+      background: var(--green) !important;
+      color: var(--dark) !important;
+      padding: 0.42rem 1rem;
+      border-radius: 6px;
+      font-weight: 700 !important;
+    }
+
+    .nav-cta:hover { background: var(--green-dark) !important; color: var(--dark) !important; }
+
+    /* HERO */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 7rem 5% 5rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: -180px; left: 50%;
+      transform: translateX(-50%);
+      width: 860px; height: 560px;
+      background: radial-gradient(ellipse, rgba(0,200,150,0.11) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .hero-tag {
+      display: inline-block;
+      background: rgba(0,200,150,0.09);
+      border: 1px solid rgba(0,200,150,0.25);
+      color: var(--green);
+      padding: 0.35rem 0.9rem;
+      border-radius: 100px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      margin-bottom: 1.6rem;
+    }
+
+    .hero h1 {
+      font-size: clamp(3rem, 6.5vw, 5.2rem);
+      font-weight: 800;
+      line-height: 1.06;
+      letter-spacing: -0.035em;
+      margin-bottom: 1.3rem;
+    }
+
+    .hero h1 .green { color: var(--green); }
+
+    .hero-sub {
+      font-size: 1.15rem;
+      color: var(--muted);
+      max-width: 560px;
+      margin: 0 auto 2.6rem;
+      line-height: 1.75;
+    }
+
+    .hero-sub b { color: var(--text); }
+
+    .hero-actions {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .btn-green {
+      background: var(--green);
+      color: var(--dark);
+      padding: 0.78rem 1.9rem;
+      border-radius: 8px;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.96rem;
+      transition: background 0.2s, transform 0.15s;
+    }
+
+    .btn-green:hover { background: var(--green-dark); transform: translateY(-1px); }
+
+    .btn-ghost {
+      border: 1px solid rgba(255,255,255,0.13);
+      color: var(--text);
+      padding: 0.78rem 1.9rem;
+      border-radius: 8px;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.96rem;
+      transition: border-color 0.2s, background 0.2s;
+    }
+
+    .btn-ghost:hover { border-color: var(--green); background: rgba(0,200,150,0.05); }
+
+    /* NUMBERS BAR */
+    .numbers {
+      background: var(--dark2);
+      border-top: 1px solid rgba(255,255,255,0.05);
+      border-bottom: 1px solid rgba(255,255,255,0.05);
+      padding: 2.8rem 5%;
+    }
+
+    .numbers-grid {
+      max-width: 940px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 2rem;
+      text-align: center;
+    }
+
+    .num-val {
+      font-size: 2.1rem;
+      font-weight: 800;
+      color: var(--green);
+      letter-spacing: -0.025em;
+      line-height: 1;
+    }
+
+    .num-label {
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-top: 0.35rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    /* SECTION BASE */
+    section { padding: 5.5rem 5%; }
+
+    .inner { max-width: 1000px; margin: 0 auto; }
+
+    .label {
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 0.13em;
+      text-transform: uppercase;
+      color: var(--green);
+      margin-bottom: 0.7rem;
+    }
+
+    .title {
+      font-size: clamp(1.8rem, 3.5vw, 2.6rem);
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      line-height: 1.15;
+      margin-bottom: 0.9rem;
+    }
+
+    .desc {
+      color: var(--muted);
+      font-size: 1rem;
+      max-width: 540px;
+      margin-bottom: 2.8rem;
+      line-height: 1.7;
+    }
+
+    /* CARD GRIDS */
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.2rem;
+    }
+
+    .card {
+      background: var(--dark2);
+      border: 1px solid rgba(255,255,255,0.06);
+      border-radius: 12px;
+      padding: 1.7rem;
+      transition: border-color 0.2s, transform 0.2s;
+    }
+
+    .card:hover { border-color: rgba(0,200,150,0.3); transform: translateY(-2px); }
+
+    .card-icon { font-size: 1.7rem; margin-bottom: 0.9rem; }
+
+    .card h3 { font-size: 1rem; font-weight: 700; margin-bottom: 0.45rem; }
+
+    .card p { font-size: 0.88rem; color: var(--muted); line-height: 1.65; }
+
+    .card p b { color: var(--text); }
+
+    /* PROOF CARDS */
+    .proof-section { background: var(--dark2); }
+
+    .proof-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 1.2rem;
+    }
+
+    .proof-card {
+      background: var(--dark3);
+      border: 1px solid rgba(255,255,255,0.06);
+      border-radius: 12px;
+      padding: 1.7rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .proof-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0;
+      width: 100%; height: 3px;
+      background: linear-gradient(90deg, var(--green), transparent);
+    }
+
+    .proof-tag {
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--green);
+      margin-bottom: 0.6rem;
+    }
+
+    .proof-card h3 { font-size: 1.02rem; font-weight: 700; margin-bottom: 0.4rem; }
+
+    .proof-card p { font-size: 0.87rem; color: var(--muted); line-height: 1.65; }
+
+    .proof-card p b { color: var(--text); }
+
+    /* TIMELINE */
+    .timeline { position: relative; padding-left: 1.4rem; }
+
+    .timeline::before {
+      content: '';
+      position: absolute;
+      left: 0; top: 8px; bottom: 30px;
+      width: 2px;
+      background: linear-gradient(to bottom, var(--green), transparent);
+    }
+
+    .tl-item {
+      position: relative;
+      padding: 0 0 2.4rem 1.8rem;
+    }
+
+    .tl-item::before {
+      content: '';
+      position: absolute;
+      left: -1.4rem; top: 7px;
+      width: 9px; height: 9px;
+      border-radius: 50%;
+      background: var(--green);
+      border: 2px solid var(--dark);
+    }
+
+    .tl-date {
+      font-size: 0.75rem;
+      color: var(--green);
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      margin-bottom: 0.25rem;
+    }
+
+    .tl-item h3 { font-size: 1.05rem; font-weight: 700; margin-bottom: 0.15rem; }
+
+    .tl-org { font-size: 0.83rem; color: var(--muted); margin-bottom: 0.45rem; }
+
+    .tl-item p { font-size: 0.88rem; color: var(--muted); line-height: 1.65; }
+
+    .tl-item p b { color: var(--text); }
+
+    /* SKILLS */
+    .skills-section { background: var(--dark2); }
+
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 1.2rem;
+    }
+
+    .skill-group h4 {
+      font-size: 0.74rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.09em;
+      color: var(--green);
+      margin-bottom: 0.65rem;
+    }
+
+    .pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+    }
+
+    .pill {
+      background: var(--dark3);
+      border: 1px solid rgba(255,255,255,0.07);
+      border-radius: 5px;
+      padding: 0.28rem 0.65rem;
+      font-size: 0.8rem;
+      color: var(--text);
+    }
+
+    /* BLOSSOM CALLOUT */
+    .blossom-section {
+      background: linear-gradient(135deg, rgba(0,200,150,0.06) 0%, transparent 55%);
+      border-top: 1px solid rgba(0,200,150,0.12);
+      border-bottom: 1px solid rgba(0,200,150,0.12);
+    }
+
+    .blossom-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      align-items: center;
+    }
+
+    @media (max-width: 700px) { .blossom-grid { grid-template-columns: 1fr; gap: 2rem; } }
+
+    .metric-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.9rem;
+    }
+
+    .metric {
+      background: rgba(0,200,150,0.07);
+      border: 1px solid rgba(0,200,150,0.18);
+      border-radius: 10px;
+      padding: 1.1rem;
+      text-align: center;
+    }
+
+    .metric-val {
+      font-size: 1.7rem;
+      font-weight: 800;
+      color: var(--green);
+      letter-spacing: -0.02em;
+      line-height: 1;
+    }
+
+    .metric-note {
+      font-size: 0.76rem;
+      color: var(--muted);
+      margin-top: 0.25rem;
+    }
+
+    /* PERSONAL */
+    .personal-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 1rem;
+    }
+
+    .personal-card {
+      background: var(--dark2);
+      border: 1px solid rgba(255,255,255,0.06);
+      border-radius: 10px;
+      padding: 1.3rem;
+      display: flex;
+      align-items: flex-start;
+      gap: 0.9rem;
+    }
+
+    .p-icon { font-size: 1.4rem; flex-shrink: 0; }
+
+    .personal-card h4 { font-size: 0.88rem; font-weight: 700; margin-bottom: 0.18rem; }
+
+    .personal-card p { font-size: 0.8rem; color: var(--muted); }
+
+    /* CTA */
+    .cta-section {
+      text-align: center;
+      padding: 7rem 5%;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .cta-section::before {
+      content: '';
+      position: absolute;
+      bottom: -160px; left: 50%;
+      transform: translateX(-50%);
+      width: 700px; height: 440px;
+      background: radial-gradient(ellipse, rgba(0,200,150,0.09) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .cta-section h2 {
+      font-size: clamp(1.9rem, 4vw, 3rem);
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      margin-bottom: 0.9rem;
+    }
+
+    .cta-section p {
+      color: var(--muted);
+      font-size: 1.05rem;
+      margin-bottom: 2.2rem;
+    }
+
+    .cta-btn {
+      display: inline-block;
+      background: var(--green);
+      color: var(--dark);
+      font-size: 1.05rem;
+      font-weight: 700;
+      padding: 0.95rem 2.3rem;
+      border-radius: 9px;
+      text-decoration: none;
+      transition: background 0.2s, transform 0.15s;
+    }
+
+    .cta-btn:hover { background: var(--green-dark); transform: translateY(-2px); }
+
+    .divider { height: 1px; background: rgba(255,255,255,0.05); }
+
+    footer {
+      border-top: 1px solid rgba(255,255,255,0.05);
+      padding: 1.8rem 5%;
+      text-align: center;
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    footer a { color: var(--green); text-decoration: none; }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">Ethan Lee</div>
+  <ul class="nav-links">
+    <li><a href="#work">Work</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#contact" class="nav-cta">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-tag">Marketing · Investing · Growth</div>
+  <h1>
+    Ethan Lee<br/>
+    <span class="green">Blossom Marketing Role</span>
+  </h1>
+  <p class="hero-sub">
+    8 years investing. 3M+ content views in 2 weeks. 6-figure portfolio at 19. I don't just understand your audience — I am your audience. And I know how to reach them.
+  </p>
+  <div class="hero-actions">
+    <a href="#work" class="btn-green">See the Work</a>
+    <a href="#contact" class="btn-ghost">Get in Touch</a>
+  </div>
+</section>
+
+<!-- NUMBERS -->
+<div class="numbers">
+  <div class="numbers-grid">
+    <div>
+      <div class="num-val">3M+</div>
+      <div class="num-label">Organic Views · 2 Weeks</div>
+    </div>
+    <div>
+      <div class="num-val">1,000%</div>
+      <div class="num-label">Paid Campaign Scale · 14 Days</div>
+    </div>
+    <div>
+      <div class="num-val">8 Yrs</div>
+      <div class="num-label">Active Investor</div>
+    </div>
+    <div>
+      <div class="num-val">$100K+</div>
+      <div class="num-label">Portfolio at 19</div>
+    </div>
+    <div>
+      <div class="num-val">10+</div>
+      <div class="num-label">Properties Managed, GTA</div>
+    </div>
+  </div>
+</div>
+
+<!-- WORK / PROOF -->
+<section id="work" class="proof-section">
+  <div class="inner">
+    <div class="label">Track Record</div>
+    <h2 class="title">What I've Built</h2>
+    <p class="desc">Every number here came from a real campaign, a real account, or a real portfolio.</p>
+    <div class="proof-grid">
+
+      <div class="proof-card">
+        <div class="proof-tag">Organic Growth · Blossom</div>
+        <h3>3M Views, 2K Followers in 2 Weeks</h3>
+        <p>As a Blossom Investing Ambassador, I grew an investing content page from zero using organic content. <b>No ad spend. Two weeks.</b> Product knowledge and audience fluency did the work.</p>
+      </div>
+
+      <div class="proof-card">
+        <div class="proof-tag">Paid Campaigns</div>
+        <h3>1,000% Campaign Scale in 14 Days</h3>
+        <p>Ran paid promotion campaigns that grew 1,000% in two weeks. Built the creative, set the targeting, iterated on what worked. <b>Small budgets, outsized return</b> on each cycle.</p>
+      </div>
+
+      <div class="proof-card">
+        <div class="proof-tag">UGC & Content</div>
+        <h3>UGC Campaigns That Still Convert</h3>
+        <p>Produced and managed UGC campaigns built around real creators and authentic product experiences. The organic ad formats from these campaigns <b>generate a consistent revenue stream</b> months after posting.</p>
+      </div>
+
+      <div class="proof-card">
+        <div class="proof-tag">App Growth · Mastermind</div>
+        <h3>Mastermind App Growth</h3>
+        <p>Drove growth for the Mastermind app across acquisition and engagement. Leveraged community-led strategies, content loops, and referral mechanics to move the user base <b>without relying on paid spend alone.</b></p>
+      </div>
+
+      <div class="proof-card">
+        <div class="proof-tag">NYC App Studio · 2026</div>
+        <h3>NYC App Studio Growth Trial</h3>
+        <p>Brought in for a growth marketing trial at a New York-based app studio. Handled user acquisition, content strategy, and operations <b>outside my home market</b> under a tight timeline.</p>
+      </div>
+
+      <div class="proof-card">
+        <div class="proof-tag">Real Estate</div>
+        <h3>10+ Properties, Greater Toronto Area</h3>
+        <p>Helped manage a portfolio of <b>10+ residential properties</b> across the GTA. Involved in leasing, tenant relations, and financial oversight — real operations with real stakes.</p>
+      </div>
+
+      <div class="proof-card">
+        <div class="proof-tag">B2B Social · Industry</div>
+        <h3>TUV SUD & Megalab — Social Growth</h3>
+        <p>Built content and social presence for TUV SUD and Megalab, Canada's <b>largest private testing and consulting firm</b>. Technical B2B audiences, compliance constraints, real growth targets.</p>
+      </div>
+
+      <div class="proof-card">
+        <div class="proof-tag">Investing</div>
+        <h3>Six-Figure Portfolio at 19</h3>
+        <p>Built since age 12 across equities, ETFs, options, bonds, and personal finance. I understand investing products because I live them — <b>eight years of real decisions, not theory.</b></p>
+      </div>
+
+      <div class="proof-card">
+        <div class="proof-tag">Competition</div>
+        <h3>DECA Provincials · Multiple Years</h3>
+        <p>Qualified for DECA Provincials more than once, competing in marketing and business strategy events. Trained in <b>case analysis, fast pitches, and pressure performance.</b></p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- BLOSSOM CALLOUT -->
+<section class="blossom-section">
+  <div class="inner">
+    <div class="blossom-grid">
+      <div>
+        <div class="label">Blossom Investing</div>
+        <h2 class="title">Ambassador Since Day One</h2>
+        <p style="color:var(--muted); font-size:0.94rem; line-height:1.78; margin-bottom:1.1rem;">
+          I was investing on Blossom before I was promoting it. That made the content feel different — because it was. I built the page around what I actually do: tracking positions, talking through decisions, sharing what I've learned since I was 12.
+        </p>
+        <p style="color:var(--muted); font-size:0.94rem; line-height:1.78;">
+          3M views and 2,000 followers in two weeks came from that authenticity. People can tell when someone knows the product from the inside.
+        </p>
+      </div>
+      <div class="metric-grid">
+        <div class="metric">
+          <div class="metric-val">2K</div>
+          <div class="metric-note">Followers grown as Ambassador</div>
+        </div>
+        <div class="metric">
+          <div class="metric-val">3M+</div>
+          <div class="metric-note">Organic views, 14 days</div>
+        </div>
+        <div class="metric">
+          <div class="metric-val">$0</div>
+          <div class="metric-note">Ad spend</div>
+        </div>
+        <div class="metric">
+          <div class="metric-val">8 yrs</div>
+          <div class="metric-note">As the target user</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="inner">
+    <div class="label">Experience</div>
+    <h2 class="title">The Full Picture</h2>
+    <p class="desc">From a first stock pick at 12 to managing real estate and running paid campaigns — every chapter fed the next.</p>
+    <div class="timeline">
+
+      <div class="tl-item">
+        <div class="tl-date">Present · McMaster University</div>
+        <h3>Automation Engineering Student</h3>
+        <div class="tl-org">McMaster University, Hamilton, ON</div>
+        <p>Systems thinking, control theory, and automation. An engineering background makes me faster at diagnosing what's not working in a campaign and more precise about what to test next.</p>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-date">2026–Present</div>
+        <h3>Blossom Investing Ambassador</h3>
+        <div class="tl-org">Blossom Investing</div>
+        <p><b>3M views and 2,000 followers in two weeks</b>, organic only. Deep product knowledge built over years as an actual user before the ambassador role existed.</p>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-date">2026</div>
+        <h3>Growth Marketing Trial</h3>
+        <div class="tl-org">NYC App Studio Trial</div>
+        <p>Recruited for a growth trial in New York. Managed user acquisition, social strategy, and operational support <b>in a new market under a short timeline.</b></p>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-date">2025</div>
+        <h3>Mastermind App — Growth</h3>
+        <div class="tl-org">Mastermind App</div>
+        <p>Drove user acquisition and engagement for the Mastermind app. Built community-led content loops and referral strategies. <b>Proved that organic and paid can compound</b> when the product story is clear.</p>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-date">2022–2024</div>
+        <h3>Social Media & Marketing</h3>
+        <div class="tl-org">TUV SUD · Megalab</div>
+        <p>Grew social presence for two credentialed names in regulatory and safety testing. Built B2B content for technical audiences under compliance constraints — <b>a different skill set from consumer finance, and a useful one.</b></p>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-date">Ongoing</div>
+        <h3>Real Estate Operations</h3>
+        <div class="tl-org">Private Portfolio · Greater Toronto Area</div>
+        <p>Help manage <b>10+ residential properties</b> across Toronto and surrounding cities. Leasing, tenant relations, financial oversight. Real decisions with real consequences.</p>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-date">Age 12 to Today</div>
+        <h3>Self-Directed Investor</h3>
+        <div class="tl-org">Personal Portfolio</div>
+        <p>Eight years across equities, ETFs, options, bonds, personal finance, and credit. <b>Six figures by 19.</b> I've been through rate hikes, bear markets, and meme stock cycles. No course teaches you that.</p>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-date">High School</div>
+        <h3>DECA Provincials · Multiple Years</h3>
+        <div class="tl-org">DECA Canada</div>
+        <p>Qualified and competed multiple times in marketing and business events. Case analysis, live pitches, <b>competitive pressure — the kind of practice that transfers.</b></p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- SKILLS -->
+<section id="skills" class="skills-section">
+  <div class="inner">
+    <div class="label">Skills</div>
+    <h2 class="title">What I Work With</h2>
+    <div style="margin-top: 2rem;" class="skills-grid">
+
+      <div class="skill-group">
+        <h4>Marketing & Growth</h4>
+        <div class="pills">
+          <span class="pill">Organic Social</span>
+          <span class="pill">Paid Promotions</span>
+          <span class="pill">UGC Campaigns</span>
+          <span class="pill">Content Strategy</span>
+          <span class="pill">Short-Form Video</span>
+          <span class="pill">Organic Ad Formats</span>
+          <span class="pill">Community Building</span>
+          <span class="pill">Copywriting</span>
+          <span class="pill">Brand Voice</span>
+        </div>
+      </div>
+
+      <div class="skill-group">
+        <h4>Finance & Investing</h4>
+        <div class="pills">
+          <span class="pill">Equities</span>
+          <span class="pill">ETFs</span>
+          <span class="pill">Options</span>
+          <span class="pill">Bonds</span>
+          <span class="pill">Personal Finance</span>
+          <span class="pill">Credit Strategy</span>
+          <span class="pill">Portfolio Management</span>
+        </div>
+      </div>
+
+      <div class="skill-group">
+        <h4>Business & Ops</h4>
+        <div class="pills">
+          <span class="pill">Sales</span>
+          <span class="pill">Business Development</span>
+          <span class="pill">Real Estate</span>
+          <span class="pill">Property Management</span>
+          <span class="pill">B2B Content</span>
+          <span class="pill">Regulatory Industries</span>
+        </div>
+      </div>
+
+      <div class="skill-group">
+        <h4>How I Work</h4>
+        <div class="pills">
+          <span class="pill">High Agency</span>
+          <span class="pill">Fast Iteration</span>
+          <span class="pill">Systems Thinking</span>
+          <span class="pill">Data-Led Creative</span>
+          <span class="pill">Athlete Discipline</span>
+          <span class="pill">Engineering Rigour</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ABOUT / PERSONAL -->
+<section id="about">
+  <div class="inner">
+    <div class="label">Outside the Work</div>
+    <h2 class="title">Where the Discipline Comes From</h2>
+    <p class="desc">Sport builds the habits. The habits show up in everything else.</p>
+    <div class="personal-grid">
+      <div class="personal-card">
+        <div class="p-icon">🥋</div>
+        <div>
+          <h4>Taekwondo & Boxing</h4>
+          <p>Trained seriously in both. You learn to stay calm when things aren't going your way — useful in a lot of situations.</p>
+        </div>
+      </div>
+      <div class="personal-card">
+        <div class="p-icon">🏊</div>
+        <div>
+          <h4>OFSAA Swimming</h4>
+          <p>Competed at the Ontario Federation level. Early mornings, long seasons, high stakes. Good training for almost anything.</p>
+        </div>
+      </div>
+      <div class="personal-card">
+        <div class="p-icon">🏃</div>
+        <div>
+          <h4>Running & Hiking</h4>
+          <p>Long runs are where I think through problems. Some of my better ideas have happened somewhere between kilometre 8 and 12.</p>
+        </div>
+      </div>
+      <div class="personal-card">
+        <div class="p-icon">🏋️</div>
+        <div>
+          <h4>Weightlifting</h4>
+          <p>Consistent, progressive, no shortcuts. The same approach I take to building skills and running campaigns.</p>
+        </div>
+      </div>
+      <div class="personal-card">
+        <div class="p-icon">📈</div>
+        <div>
+          <h4>Investing Since 12</h4>
+          <p>First stock at 12. Six figures at 19. I've sat through bear markets and rate cycles. That context is hard to fake.</p>
+        </div>
+      </div>
+      <div class="personal-card">
+        <div class="p-icon">⚙️</div>
+        <div>
+          <h4>Engineering at McMaster</h4>
+          <p>Automation Engineering. I treat campaigns the way I treat systems: find what's not working, isolate the variable, fix it.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- DIRECT MESSAGE -->
+<section id="contact" style="padding: 5.5rem 5%; background: var(--dark2);">
+  <div class="inner">
+    <div class="label">Direct Message</div>
+    <h2 class="title" style="margin-bottom: 2rem;">Brandon — Here's the Honest Version</h2>
+    <div style="background: var(--dark3); border: 1px solid rgba(255,255,255,0.07); border-radius: 12px; padding: 2.4rem; max-width: 700px; font-size: 0.95rem; line-height: 1.9; color: var(--muted);">
+      <p style="margin-bottom:1.1rem;">You're looking for someone with high agency who can prove themselves without needing their hand held. That's me.</p>
+      <p style="margin-bottom:1.1rem;">I've already done the Blossom work — as an ambassador. <strong style="color:var(--text);">3M views, 2K followers, two weeks, zero ad budget.</strong> I did it because I genuinely believe in what you're building, and I know how to communicate that belief to people who are exactly where I was a few years ago.</p>
+      <p style="margin-bottom:1.1rem;">I've spent 8 years becoming competent at investing. I've managed real estate portfolios in one of Canada's most expensive markets. I've helped enterprise firms build their social presence under real constraints. I went to New York for a growth trial because I wanted to be better, not because I needed the validation.</p>
+      <p style="margin-bottom:1.1rem;">I'm not the candidate who will need six months to learn your product and your audience. <strong style="color:var(--text);">I already know both.</strong> What I need from Blossom is the platform and the responsibility to do this at scale — and I will make you glad you gave it to me.</p>
+      <p style="margin-bottom:1.4rem;">Let's talk.</p>
+      <p style="font-weight:700; color:var(--green); font-size:1.05rem;">— Ethan Lee</p>
+      <div style="margin-top:1.6rem; padding-top:1.4rem; border-top:1px solid rgba(255,255,255,0.07);">
+        <a href="mailto:ethan.lee1446@gmail.com" class="cta-btn" style="font-size:0.92rem; padding: 0.7rem 1.6rem;">ethan.lee1446@gmail.com</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>© 2026 Ethan Lee &nbsp;·&nbsp; <a href="#">ethan.invests.com</a></p>
+</footer>
+
+</body>
+</html>
